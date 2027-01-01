@@ -54,6 +54,7 @@
 - `skills/github/change-review/SKILL.md`
 - `skills/security/appsec-review/SKILL.md`
 - `skills/testing/test-strategy/SKILL.md`
+- `skills/code-quality/no-comments/SKILL.md`
 - `workflows/code-review.md`
 
 ## Delivery
@@ -135,3 +136,10 @@ For release tasks, use `skills/release/release-management/SKILL.md` and `workflo
 - `mods/task-pane/`
 - `mods/ctx-filter/`
 - `.claude-plugin/marketplace.json`
+
+## Plugin Manifests
+
+- `.claude-plugin/marketplace.json`: the `ma` skills plugin for Claude Code
+- `.codex-plugin/plugin.json`: the `ma` skills plugin for Codex
+- `.agents/plugins/marketplace.json`: the Codex marketplace
+- `tools/quality/check_plugin_manifests.sh`

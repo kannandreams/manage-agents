@@ -1,0 +1,18 @@
+{
+  "name": "ma",
+  "version": "0.1.0",
+  "description": "The manage-agents skill library: engineering skills for planning, review, shipping, research, incidents, and agent work",
+  "author": {
+    "name": "Kannan Kalidasan"
+  },
+  "homepage": "https://github.com/kannandreams/manage-agents",
+  "repository": "https://github.com/kannandreams/manage-agents",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "manage-agents skills",
+    "shortDescription": "Engineering skills for planning, review, shipping, research, and agent work",
+    "developerName": "Kannan Kalidasan",
+    "category": "Coding"
+  }
+}

@@ -4,6 +4,15 @@
 
 ### Added
 
+- The skills install as one plugin, `ma`, in Claude Code and Codex. The
+  Claude Code entry is in `.claude-plugin/marketplace.json`; Codex reads
+  `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`. Both
+  point at `skills/`. `check_plugin_manifests.sh` fails when a skill domain
+  is missing from the Claude Code entry.
+- `no-comments` skill in a new `code-quality` domain: a comment audit run as
+  a separate pass from a brief, followed by fixes to the code the deleted
+  comments excused. Adapted from the pstack skill of the same name, with no
+  runtime-specific tool names.
 - `explanation-voice` skill for prose that teaches an idea to a first-time
   reader: a concrete situation first, connected sentences, terms explained at
   first use, and the reader's likely question answered where it arises.
