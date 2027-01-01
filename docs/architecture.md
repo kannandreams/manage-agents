@@ -55,9 +55,9 @@ docs/                     the operating model and the capabilities index
 - Shell scripts use `snake_case`.
 - A file does not repeat its folder's name: `workflows/release.md`, not
   `workflows/release_workflow.md`.
-- Skill paths are a contract. Consumers pin
-  `skills/<domain>/<name>/SKILL.md` in lockfiles, so moving a skill is a
-  breaking change.
+- Skill paths are a contract. Consumers reference
+  `skills/<domain>/<name>/SKILL.md` by path, so moving a skill is a breaking
+  change.
 
 ## Design Constraints
 

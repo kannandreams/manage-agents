@@ -1,54 +1,12 @@
 # Consuming manage-agents
 
-Downstream repositories can install individual skills with Tuff or mount the
-complete library when they also need workflows, templates, examples, hooks, or
-tools.
+Downstream repositories mount the library, or copy the files they need, and
+reference them from their own `AGENTS.md`.
 
-## Install An Individual Skill
+## Use The Library
 
-Use Tuff when a project needs one or more skills as managed agent capabilities.
-From the consuming repository:
-
-```bash
-tuff init
-tuff add skill https://github.com/kannandreams/manage-agents change-review \
-  --agent open-agents
-```
-
-The final argument is the skill's frontmatter `name`, not its repository path.
-Choose names from `docs/capabilities-index.md`. Repeat `tuff add skill` for each
-skill the project needs.
-
-Tuff records the Git source and resolved revision in the consuming project's
-`tuff.lock`. Commit that lockfile and the emitted agent files so developers and
-CI use the same capability revision.
-
-## Pull Skill Updates
-
-Inspect upstream state before applying an update:
-
-```bash
-tuff outdated
-tuff diff change-review --upstream
-tuff update change-review --check
-```
-
-Apply the reviewed update and validate all tracked capabilities:
-
-```bash
-tuff update change-review
-tuff check
-```
-
-Do not use `--force` as the default update path. A normal update protects local
-drift; reconcile intentional local edits before replacing an installed copy.
-
-## Use The Complete Library
-
-Tuff manages installable capabilities. The workflows, templates, examples,
-hooks, tools, and repository documentation are also useful as reference
-material, but they remain ordinary files in this library. Mount the repository
-when a project needs those assets.
+Skills, workflows, templates, examples, hooks, and tools are ordinary files in
+this library. Mount the repository inside the consuming project to use them.
 
 There are four practical Git-based layouts:
 
@@ -216,11 +174,11 @@ Choose the mount strategy by operational need:
 
 ## Recommendation
 
-- Use Tuff for individual skills that should be emitted into an agent harness,
-  versioned, checked for drift, and updated from upstream.
-- Mount `manage-agents` at `vendor/manage-agents/` when the project needs the full
-  library, then reference only the relevant entries from
-  `docs/capabilities-index.md` in the consuming repository's `AGENTS.md`.
+- Mount `manage-agents` at `vendor/manage-agents/`, then reference only the
+  relevant entries from `docs/capabilities-index.md` in the consuming
+  repository's `AGENTS.md`.
+- Copy a single skill folder, with `SKILL.md` and `cases.md` together, when the
+  project needs one skill and a frozen snapshot is acceptable.
 
-Both approaches keep project-specific decisions local while preserving a clear
-update path for shared capability.
+Each approach keeps project-specific decisions local. A submodule or subtree
+also keeps a clear update path for shared capability.

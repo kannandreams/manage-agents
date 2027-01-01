@@ -1,8 +1,8 @@
 # manage-agents
 
 `manage-agents` keeps reusable skills and other agent capabilities in one
-repository. Projects can reference the files directly or install selected
-skills with [Tuff](https://tuffcli.dev/).
+repository. Projects reference the files directly or copy the skills they
+need.
 
 The repository contains shared guidance and execution helpers. Project-specific
 decisions, paths, and state stay in the project that uses them.
@@ -163,44 +163,14 @@ Markdown files and folders use `kebab-case` names. Shell scripts use
 `snake_case`. A file does not repeat its folder's name: the release workflow
 is `workflows/release.md`.
 
-## Install A Skill With Tuff
-
-Install the `tuff` command, then initialize Tuff once in the consuming
-repository:
-
-```bash
-tuff init
-```
-
-Install a skill by its name:
-
-```bash
-tuff add skill https://github.com/kannandreams/manage-agents change-review \
-  --agent open-agents
-```
-
-Replace `change-review` with any name from the skill index. The `open-agents`
-adapter writes to `.agents/skills/`. Tuff also provides harness-specific
-adapters.
-
-Commit the emitted capability files and `tuff.lock`. Tuff uses the lockfile to
-track the source revision, local drift, and upstream updates.
-
-Review and apply an update with:
-
-```bash
-tuff outdated
-tuff diff change-review --upstream
-tuff update change-review --check
-tuff update change-review
-tuff check
-```
-
 ## Reference The Library Directly
 
 Clone, mount, or vendor the repository when a project needs workflows,
 templates, examples, hooks, tools, or several skills as reference material.
 Point the project's `AGENTS.md` at the specific files it should use.
+
+To use one skill, copy its folder, with `SKILL.md` and `cases.md` together,
+into the project's skills directory.
 
 See [Consuming manage-agents](docs/consuming.md) for sibling checkout,
 submodule, subtree, and vendored layouts.
