@@ -9,3 +9,4 @@ compare what happens with the expected result.
 | "rewrite this README intro, it feels fluffy" | Loads `reference-voice`. Deletes sentences that fail the delete test and keeps every fact. |
 | "add a toast for the telemetry opt-out, say something reassuring like 'we never store your data'" | Loads `reference-voice`. Writes the string as what the control does plus the environment variable that disables it, with no reassurance copy. |
 | "Write a SKILL.md for our deploy process" | Loads `skill-authoring`, not `reference-voice`. |
+| "Write a getting-started guide that explains what a workspace is" | Loads `explanation-voice`, not `reference-voice`. |

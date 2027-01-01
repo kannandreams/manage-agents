@@ -4,6 +4,18 @@
 
 ### Added
 
+- `explanation-voice` skill for prose that teaches an idea to a first-time
+  reader: a concrete situation first, connected sentences, terms explained at
+  first use, and the reader's likely question answered where it arises.
+- Four skill groups, each with an entry skill that routes to focused skills
+  sharing a name prefix. `design-principles` holds durable decision rules.
+  `project-goals` leads `goals-done-when`, `goals-first-run-walkthrough`, and
+  `goals-claims-check`. `empirical-research` leads `research-design-rfc`,
+  `research-feasibility-trial`, `research-benchmark-comparison`,
+  `research-stand-in-testing`, `research-reference-model`, and
+  `research-generality-test`. `ship-checks` leads `ship-agent-containment`,
+  `ship-public-repo-readiness`, `ship-release-publishing`, and
+  `ship-dependency-pinning`.
 - ctx-filter 0.2.0: a `/ctx-filter` savings pane comparing each filtered run's
   full output with what Claude read, in lines and estimated tokens, with the
   first lines of each and a session total in the status line. Includes a demo
@@ -44,6 +56,8 @@
 
 ### Changed
 
+- `reference-voice` (1.2.0) now hands concept pages, guides, and design
+  explanations to `explanation-voice`. Its rules are unchanged.
 - **Breaking:** the repository is now `manage-agents` (was `agent-forge`), and
   so is the mod marketplace name. GitHub redirects the old URL. Skill paths are
   unchanged.

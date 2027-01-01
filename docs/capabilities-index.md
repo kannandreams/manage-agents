@@ -11,6 +11,35 @@
 - Prefer the narrowest matching asset. Do not load a full workflow for a single
   review, checklist, or one-file decision.
 
+## Principles
+
+- `skills/principles/design-principles/SKILL.md`
+
+## Goals
+
+- `skills/goals/project-goals/SKILL.md`
+- `skills/goals/goals-done-when/SKILL.md`
+- `skills/goals/goals-first-run-walkthrough/SKILL.md`
+- `skills/goals/goals-claims-check/SKILL.md`
+
+## Research
+
+- `skills/research/empirical-research/SKILL.md`
+- `skills/research/research-design-rfc/SKILL.md`
+- `skills/research/research-feasibility-trial/SKILL.md`
+- `skills/research/research-benchmark-comparison/SKILL.md`
+- `skills/research/research-stand-in-testing/SKILL.md`
+- `skills/research/research-reference-model/SKILL.md`
+- `skills/research/research-generality-test/SKILL.md`
+
+## Ship
+
+- `skills/ship/ship-checks/SKILL.md`
+- `skills/ship/ship-agent-containment/SKILL.md`
+- `skills/ship/ship-public-repo-readiness/SKILL.md`
+- `skills/ship/ship-release-publishing/SKILL.md`
+- `skills/ship/ship-dependency-pinning/SKILL.md`
+
 ## Planning
 
 - `skills/github/backlog-creation/SKILL.md`
@@ -71,6 +100,7 @@
 ## Writing
 
 - `skills/writing/reference-voice/SKILL.md`
+- `skills/writing/explanation-voice/SKILL.md`
 
 ## Authoring
 

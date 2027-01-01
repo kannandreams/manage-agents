@@ -55,6 +55,9 @@ docs/                     the operating model and the capabilities index
 - Shell scripts use `snake_case`.
 - A file does not repeat its folder's name: `workflows/release.md`, not
   `workflows/release_workflow.md`.
+- A skill that belongs to a group carries the group's prefix: `goals-`,
+  `research-`, or `ship-`. The group's entry skill has a plain name, such as
+  `empirical-research`, and links to the prefixed skills.
 - Skill paths are a contract. Consumers reference
   `skills/<domain>/<name>/SKILL.md` by path, so moving a skill is a breaking
   change.
