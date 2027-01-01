@@ -1,5 +1,6 @@
 {
   "name": "manage-agents",
+  "description": "Skills and Claude Code mods from manage-agents",
   "owner": {
     "name": "kannandreams"
   },
@@ -13,6 +14,33 @@
       "name": "ctx-filter",
       "source": "./mods/ctx-filter",
       "description": "Runs noisy test commands through a filter: Claude reads a short summary with the error lines, the full output is saved to a log it can open, and /ctx-filter shows the context saved"
+    },
+    {
+      "name": "ma",
+      "displayName": "manage-agents skills",
+      "source": "./",
+      "description": "The manage-agents skill library: engineering skills for planning, review, shipping, research, incidents, and agent work",
+      "skills": [
+        "./skills/agents",
+        "./skills/architecture",
+        "./skills/ci-cd",
+        "./skills/cloudflare",
+        "./skills/code-quality",
+        "./skills/debugging",
+        "./skills/github",
+        "./skills/goals",
+        "./skills/incident",
+        "./skills/meta",
+        "./skills/principles",
+        "./skills/python",
+        "./skills/release",
+        "./skills/research",
+        "./skills/security",
+        "./skills/ship",
+        "./skills/testing",
+        "./skills/tooling",
+        "./skills/writing"
+      ]
     }
   ]
 }

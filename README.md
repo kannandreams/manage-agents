@@ -44,6 +44,12 @@ check that it loads at the right time and changes what the agent does.
 - [cloudflare-pages-web-analytics-status](skills/cloudflare/cloudflare-pages-web-analytics-status/SKILL.md):
   interpret Pages and Web Analytics deployment status.
 
+### Code Quality
+
+- [no-comments](skills/code-quality/no-comments/SKILL.md): audit the comments
+  in a diff, delete the ones that narrate or excuse the code, and fix what
+  they were covering for.
+
 ### Debugging
 
 - [debugging](skills/debugging/debugging/SKILL.md): diagnose issues in
@@ -162,6 +168,31 @@ check that it loads at the right time and changes what the agent does.
 The [capabilities index](docs/capabilities-index.md) groups skills with the
 workflows, templates, and tools that support them.
 
+## Install As A Plugin
+
+The skills install as one plugin, `ma`, in Claude Code and in Codex. Both read
+the same `skills/` folders, so there is one copy of each skill.
+
+In Claude Code, at the prompt of a session:
+
+```text
+/plugin install ma --marketplace kannandreams/manage-agents
+```
+
+Run a skill as `/ma:<skill-name>`, such as `/ma:no-comments`.
+
+In Codex, from a shell:
+
+```bash
+codex plugin marketplace add kannandreams/manage-agents
+codex plugin add ma@manage-agents
+```
+
+Type `$` in a Codex session and pick a skill, listed as `ma:<skill-name>`.
+
+See [Consuming manage-agents](docs/consuming.md#install-as-a-plugin) for what
+each runtime reads and how to keep the manifests in step.
+
 ## Claude Code Mods
 
 Mods change Claude Code's own interface. This repository is a Claude Code
@@ -200,6 +231,9 @@ tools/<domain>/           scripts that execute actions and checks
 hooks/                    Git hooks for this repository
 mods/<name>/              Claude Code mods, one plugin per folder
 docs/                     architecture, consumption models, and the index
+.claude-plugin/           Claude Code marketplace: the mods and the skills plugin
+.codex-plugin/            Codex manifest for the skills plugin
+.agents/plugins/          Codex marketplace
 ```
 
 - [Workflows](workflows/) compose skills into repeatable sequences.

@@ -34,6 +34,15 @@ Mods change Claude Code's own interface. Each one is a self-contained plugin
 under `mods/`, listed in `.claude-plugin/marketplace.json`. They are the one
 layer tied to a specific agent runtime.
 
+### Plugin Manifests
+
+The manifests let an agent runtime install the skills as a plugin. They hold
+names and paths only, and each runtime has its own file: the `ma` entry in
+`.claude-plugin/marketplace.json` for Claude Code, and
+`.codex-plugin/plugin.json` with `.agents/plugins/marketplace.json` for Codex.
+Both point at `skills/`, so a skill is written once and stays free of
+runtime-specific tool names.
+
 ## Repository Shape
 
 The repository is intentionally shallow:

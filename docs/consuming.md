@@ -182,3 +182,37 @@ Choose the mount strategy by operational need:
 
 Each approach keeps project-specific decisions local. A submodule or subtree
 also keeps a clear update path for shared capability.
+
+## Install As A Plugin
+
+Use this when you want the skills available in every project without mounting
+the repository. The plugin is named `ma` and carries every skill under
+`skills/`. Workflows, templates, tools, and hooks are not part of it.
+
+| Runtime | Install | Run a skill |
+| --- | --- | --- |
+| Claude Code | `/plugin install ma --marketplace kannandreams/manage-agents` | `/ma:<skill-name>` |
+| Codex | `codex plugin marketplace add kannandreams/manage-agents`, then `codex plugin add ma@manage-agents` | type `$` and pick `ma:<skill-name>` |
+
+Each runtime reads its own manifest, and both manifests point at the same
+`skills/` folders:
+
+| File | Read by | Holds |
+| --- | --- | --- |
+| `.claude-plugin/marketplace.json` | Claude Code | the `ma` entry, with one path per skill domain |
+| `.codex-plugin/plugin.json` | Codex | the plugin name, version, and `"skills": "./skills/"` |
+| `.agents/plugins/marketplace.json` | Codex | the marketplace entry for `ma` |
+
+Claude Code loads only the domains the `ma` entry lists, so a new domain
+folder under `skills/` needs a line there. `just check-plugins` fails when one
+is missing. Codex scans `skills/` recursively and needs no list.
+
+Codex caches an installed plugin by the `version` in
+`.codex-plugin/plugin.json`. Raise it when the skills change, then run
+`codex plugin marketplace upgrade manage-agents`.
+
+A skill works in both runtimes when it describes actions in plain words, such
+as "start a subagent" or "ask the user", and names no runtime's tools. A skill
+that needs a subagent keeps the subagent's brief in a file beside its
+`SKILL.md`, as `no-comments` does, because the two runtimes define custom
+agents in different formats.
