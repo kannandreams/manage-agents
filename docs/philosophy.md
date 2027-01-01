@@ -1,6 +1,6 @@
 # Philosophy
 
-`agent-forge` is organized around reusable engineering capabilities rather than
+`manage-agents` is organized around reusable engineering capabilities rather than
 isolated prompts or one-off instructions.
 
 ## Core Ideas

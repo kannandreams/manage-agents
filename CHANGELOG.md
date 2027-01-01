@@ -46,6 +46,18 @@
 
 ### Changed
 
+- **Breaking:** the repository is now `manage-agents` (was `agent-forge`), and
+  so is the mod marketplace name. GitHub redirects the old URL. Skill paths are
+  unchanged, so Tuff lockfiles keep working.
+- **Breaking:** Markdown files use `kebab-case` and no longer repeat their
+  folder's name. Workflows: `backlog-creation`, `code-review`,
+  `incident-response`, `milestone-execution`, `release`. Templates: `adr`,
+  `architecture`, `milestone`, `skill`. Examples: `backlog-input`, `milestone`,
+  `release`. Docs: `capabilities-index`, `consuming`. Older entries below keep
+  the names the files had at the time.
+- `tools/README.md` indexes the tool folders and holds the acceptance bar for
+  new scripts. The capabilities index now lists every workflow, template, and
+  tool.
 - **Breaking:** `code-review` is now `change-review` and `security-review` is
   now `appsec-review`. Claude Code ships built-in commands with the old names,
   and an installed skill and a built-in with one name shadow each other.
@@ -76,6 +88,8 @@
 
 ### Removed
 
+- The `agents/` and `tools/automation/` folders, which held only a README.
+  The handoff format lives in the `agent-handoff` skill.
 - The repository-specific Node/npm `agent-forge` CLI, its package metadata,
   fixtures, documentation, and Node-only quality check. Tuff now provides the
   supported skill installation and update lifecycle.

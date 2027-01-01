@@ -1,6 +1,6 @@
-# agent-forge
+# manage-agents
 
-`agent-forge` keeps reusable skills and other agent capabilities in one
+`manage-agents` keeps reusable skills and other agent capabilities in one
 repository. Projects can reference the files directly or install selected
 skills with [Tuff](https://tuffcli.dev/).
 
@@ -27,7 +27,6 @@ check that it loads at the right time and changes what the agent does.
 
 - [architecture-decision-record](skills/architecture/architecture-decision-record/SKILL.md):
   record one costly-to-reverse decision with its options and consequences.
-
 - [artifact-driven-integration](skills/architecture/artifact-driven-integration/SKILL.md):
   integrate through stable artifacts instead of internal runtime behavior.
 - [cli-first-tool-design](skills/architecture/cli-first-tool-design/SKILL.md):
@@ -76,7 +75,7 @@ check that it loads at the right time and changes what the agent does.
 
 - [skill-authoring](skills/meta/skill-authoring/SKILL.md): write or revise a
   skill so it loads at the right time and changes what the agent does. Start
-  from the [skill template](templates/skill_template.md).
+  from the [skill template](templates/skill.md).
 
 ### Python
 
@@ -110,7 +109,7 @@ check that it loads at the right time and changes what the agent does.
 - [reference-voice](skills/writing/reference-voice/SKILL.md): write concise
   documentation, release notes, and UI copy.
 
-The [capabilities index](docs/capabilities_index.md) groups skills with the
+The [capabilities index](docs/capabilities-index.md) groups skills with the
 workflows, templates, and tools that support them.
 
 ## Claude Code Mods
@@ -128,26 +127,41 @@ Install a mod at the prompt of a Claude Code session, replacing `task-pane`
 with the mod's name:
 
 ```text
-/plugin install task-pane --marketplace kannandreams/agent-forge
+/plugin install task-pane --marketplace kannandreams/manage-agents
 ```
 
 Or from a shell:
 
 ```bash
-claude plugin install task-pane --marketplace kannandreams/agent-forge
+claude plugin install task-pane --marketplace kannandreams/manage-agents
 ```
 
 Add `--scope project` to install a mod for one project only. Each mod's README
 covers its setup and how to turn it off.
 
-## Other Capabilities
+## Repository Layout
+
+```text
+skills/<domain>/<name>/   one skill: SKILL.md and its cases.md
+workflows/                sequences that combine skills
+templates/                document shapes for standard outputs
+examples/                 worked examples of the above in use
+tools/<domain>/           scripts that execute actions and checks
+hooks/                    Git hooks for this repository
+mods/<name>/              Claude Code mods, one plugin per folder
+docs/                     architecture, consumption models, and the index
+```
 
 - [Workflows](workflows/) compose skills into repeatable sequences.
 - [Templates](templates/) standardize common outputs.
-- [Examples](examples/) show the capabilities in use.
-- [Hooks](hooks/) provide repository automation samples.
-- [Tools](tools/) execute focused actions and quality checks.
+- [Examples](examples/README.md) show the capabilities in use.
+- [Hooks](docs/hooks.md) run the repository checks before a commit or push.
+- [Tools](tools/README.md) execute focused actions and quality checks.
 - [Documentation](docs/) covers the architecture and consumption models.
+
+Markdown files and folders use `kebab-case` names. Shell scripts use
+`snake_case`. A file does not repeat its folder's name: the release workflow
+is `workflows/release.md`.
 
 ## Install A Skill With Tuff
 
@@ -161,7 +175,7 @@ tuff init
 Install a skill by its name:
 
 ```bash
-tuff add skill https://github.com/kannandreams/agent-forge change-review \
+tuff add skill https://github.com/kannandreams/manage-agents change-review \
   --agent open-agents
 ```
 
@@ -188,7 +202,7 @@ Clone, mount, or vendor the repository when a project needs workflows,
 templates, examples, hooks, tools, or several skills as reference material.
 Point the project's `AGENTS.md` at the specific files it should use.
 
-See [Consuming Agent Forge](docs/consuming_agent_forge.md) for sibling checkout,
+See [Consuming manage-agents](docs/consuming.md) for sibling checkout,
 submodule, subtree, and vendored layouts.
 
 ## Repository Model

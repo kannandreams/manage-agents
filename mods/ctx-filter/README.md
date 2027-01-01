@@ -68,13 +68,13 @@ The mod is published in a Claude Code plugin marketplace on GitHub.
 For every project you open (user scope):
 
 ```bash
-claude plugin install ctx-filter --marketplace kannandreams/agent-forge
+claude plugin install ctx-filter --marketplace kannandreams/manage-agents
 ```
 
 For one project, run from inside it:
 
 ```bash
-claude plugin install ctx-filter --marketplace kannandreams/agent-forge --scope project
+claude plugin install ctx-filter --marketplace kannandreams/manage-agents --scope project
 ```
 
 - `--scope project` writes the setting to the project's
@@ -83,7 +83,7 @@ claude plugin install ctx-filter --marketplace kannandreams/agent-forge --scope 
   you, in this project, not committed.
 
 At the prompt of a Claude Code session,
-`/plugin install ctx-filter --marketplace kannandreams/agent-forge` does the
+`/plugin install ctx-filter --marketplace kannandreams/manage-agents` does the
 same and asks for the scope.
 
 To try it for one session without installing anything:
@@ -101,7 +101,7 @@ settings.
 1. Get the folder from GitHub, as a ZIP or with git. It is under `mods/`:
 
    ```bash
-   git clone --depth 1 https://github.com/kannandreams/agent-forge /tmp/ctx-filter-src
+   git clone --depth 1 https://github.com/kannandreams/manage-agents /tmp/ctx-filter-src
    ```
 
 2. Copy it to a skills folder. The folder name must be `ctx-filter`.

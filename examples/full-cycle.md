@@ -1,6 +1,6 @@
 # Full-Cycle Example
 
-This example shows how agent-forge skills, workflows, and templates compose
+This example shows how manage-agents skills, workflows, and templates compose
 across the full engineering lifecycle: from an idea to a shipped release and
 an incident response.
 
@@ -22,7 +22,7 @@ before writing code.
   service with a narrow boundary: read-only, no state mutations
 
 **Template used:**
-- `architecture_template`: captures the system summary, interface (input:
+- `templates/architecture.md`: captures the system summary, interface (input:
   query params, output: report list), and operational notes (cached, 5s TTL)
 
 ## 2. Plan: Milestone Execution Workflow
@@ -35,7 +35,7 @@ With the design in hand, the team breaks the work into an executable plan.
   parser, caching layer, tests, API docs)
 
 **Template used:**
-- `milestone_template`: owner, target date, acceptance criteria per task
+- `templates/milestone.md`: owner, target date, acceptance criteria per task
 
 ## 3. Build: Implementation
 
@@ -57,7 +57,7 @@ Before merging, the change goes through review.
   step 3
 
 **Workflow used:**
-- `code_review_workflow`: orders findings by severity, distinguishes
+- `workflows/code-review.md`: orders findings by severity, distinguishes
   blockers from suggestions
 
 ## 5. Ship: Release Workflow
@@ -69,7 +69,7 @@ The change is ready to ship.
   rollback notes
 
 **Workflow used:**
-- `release_workflow`: verify → ship → confirm post-release health
+- `workflows/release.md`: verify → ship → confirm post-release health
 
 **Tool used:**
 - `tools/release/changelog.sh`: generates the changelog entry from the
@@ -85,7 +85,7 @@ The team invokes the incident workflow.
   impact by toggling a feature flag, records timeline
 
 **Workflow used:**
-- `incident_response_workflow`: stabilize → gather facts → mitigate → record
+- `workflows/incident-response.md`: stabilize → gather facts → mitigate → record
   follow-up
 
 ## Reuse Notes

@@ -1,6 +1,6 @@
 # Architecture
 
-`agent-forge` is a Markdown-first capability library with a simple layered
+`manage-agents` is a Markdown-first capability library with a simple layered
 structure. The layers are deliberately boring: they make it clear where process
 definition ends and execution begins.
 
@@ -28,15 +28,36 @@ skills and workflows.
 
 Examples show how the pieces fit together in practice. They are a bridge between shared capability and project usage.
 
+### Mods
+
+Mods change Claude Code's own interface. Each one is a self-contained plugin
+under `mods/`, listed in `.claude-plugin/marketplace.json`. They are the one
+layer tied to a specific agent runtime.
+
 ## Repository Shape
 
 The repository is intentionally shallow:
 
-- domain folders group related skills
-- workflow files describe end-to-end processes
-- templates provide reusable document shapes
-- tool folders hold executable helpers with focused README files
-- docs explain the operating model
+```text
+skills/<domain>/<name>/   one skill: SKILL.md and its cases.md
+workflows/                one file per end-to-end process
+templates/                reusable document shapes
+examples/                 worked examples
+tools/<domain>/           executable helpers with a README per folder
+hooks/                    Git hooks for this repository
+mods/<name>/              Claude Code mods, one plugin per folder
+docs/                     the operating model and the capabilities index
+```
+
+## Naming
+
+- Markdown files and folders use `kebab-case`.
+- Shell scripts use `snake_case`.
+- A file does not repeat its folder's name: `workflows/release.md`, not
+  `workflows/release_workflow.md`.
+- Skill paths are a contract. Consumers pin
+  `skills/<domain>/<name>/SKILL.md` in lockfiles, so moving a skill is a
+  breaking change.
 
 ## Design Constraints
 

@@ -27,14 +27,14 @@ Do not use it for workflows, which sequence several skills. Those live in
 - the capability, and two or three real situations where it was needed
 - the mistakes an agent made in those situations without the skill
 - the neighbouring skills, to draw the boundary against
-- [`templates/skill_template.md`](../../../templates/skill_template.md)
+- [`templates/skill.md`](../../../templates/skill.md)
 
 ## Outputs
 
 - a `SKILL.md` at `skills/<domain>/<name>/SKILL.md`
 - a `description` that states what the skill does and when to use it
 - a boundary naming the closest neighbouring skill
-- index entries in `README.md` and `docs/capabilities_index.md`
+- index entries in `README.md` and `docs/capabilities-index.md`
 - a `cases.md` of replay cases beside the `SKILL.md`
 - a `CHANGELOG.md` entry under `Unreleased`
 

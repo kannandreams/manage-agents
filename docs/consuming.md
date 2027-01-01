@@ -1,4 +1,4 @@
-# Consuming Agent Forge
+# Consuming manage-agents
 
 Downstream repositories can install individual skills with Tuff or mount the
 complete library when they also need workflows, templates, examples, hooks, or
@@ -11,12 +11,12 @@ From the consuming repository:
 
 ```bash
 tuff init
-tuff add skill https://github.com/kannandreams/agent-forge change-review \
+tuff add skill https://github.com/kannandreams/manage-agents change-review \
   --agent open-agents
 ```
 
 The final argument is the skill's frontmatter `name`, not its repository path.
-Choose names from `docs/capabilities_index.md`. Repeat `tuff add skill` for each
+Choose names from `docs/capabilities-index.md`. Repeat `tuff add skill` for each
 skill the project needs.
 
 Tuff records the Git source and resolved revision in the consuming project's
@@ -68,7 +68,7 @@ Use an in-repo path such as:
 ```text
 consuming-repo/
   vendor/
-    agent-forge/
+    manage-agents/
 ```
 
 This makes relative references stable for humans, agents, CI, and local tooling.
@@ -79,15 +79,15 @@ Example layout:
 
 ```text
 workspace/
-  agent-forge/
+  manage-agents/
   consuming-repo/
 ```
 
-Reference `agent-forge` from the consuming repo with paths like:
+Reference `manage-agents` from the consuming repo with paths like:
 
 ```md
-- `../agent-forge/docs/capabilities_index.md`
-- `../agent-forge/skills/python/uv-project-setup/SKILL.md`
+- `../manage-agents/docs/capabilities-index.md`
+- `../manage-agents/skills/python/uv-project-setup/SKILL.md`
 ```
 
 Use this only when your agent runtime can read sibling directories. It is simple, but less reliable than mounting inside the repo.
@@ -103,8 +103,8 @@ Use this when you want:
 Add it to the consuming repo:
 
 ```bash
-git submodule add <agent-forge-repo-url> vendor/agent-forge
-git commit -m "Add agent-forge submodule"
+git submodule add <manage-agents-repo-url> vendor/manage-agents
+git commit -m "Add manage-agents submodule"
 ```
 
 Clone with submodules:
@@ -116,12 +116,12 @@ git clone --recurse-submodules <consuming-repo-url>
 Update the mounted version later:
 
 ```bash
-git submodule update --remote vendor/agent-forge
-git add vendor/agent-forge
-git commit -m "Update agent-forge"
+git submodule update --remote vendor/manage-agents
+git add vendor/manage-agents
+git commit -m "Update manage-agents"
 ```
 
-Use this when you want downstream repos to pin a specific `agent-forge` revision and upgrade deliberately.
+Use this when you want downstream repos to pin a specific `manage-agents` revision and upgrade deliberately.
 
 ## Option 3: Git Subtree
 
@@ -134,14 +134,14 @@ Use this when you want:
 Initial add:
 
 ```bash
-git remote add agent-forge <agent-forge-repo-url>
-git subtree add --prefix=vendor/agent-forge agent-forge main --squash
+git remote add manage-agents <manage-agents-repo-url>
+git subtree add --prefix=vendor/manage-agents manage-agents main --squash
 ```
 
 Pull updates later:
 
 ```bash
-git subtree pull --prefix=vendor/agent-forge agent-forge main --squash
+git subtree pull --prefix=vendor/manage-agents manage-agents main --squash
 ```
 
 Use this when you want the mounted content to behave like normal repo files.
@@ -159,9 +159,9 @@ This has the highest maintenance cost because updates are manual.
 
 ## Recommended AGENTS.md Pattern
 
-Keep the consuming repo `AGENTS.md` short. Point to `agent-forge`, then list only the relevant topic files.
+Keep the consuming repo `AGENTS.md` short. Point to `manage-agents`, then list only the relevant topic files.
 
-Example when mounted in `vendor/agent-forge/`:
+Example when mounted in `vendor/manage-agents/`:
 
 ```md
 # Agent Instructions
@@ -169,14 +169,14 @@ Example when mounted in `vendor/agent-forge/`:
 ## Shared Capability Library
 
 Primary reference:
-- `vendor/agent-forge/docs/capabilities_index.md`
+- `vendor/manage-agents/docs/capabilities-index.md`
 
 Use these topic files for this project:
-- `vendor/agent-forge/skills/python/uv-project-setup/SKILL.md`
-- `vendor/agent-forge/skills/python/packaging-standards/SKILL.md`
-- `vendor/agent-forge/skills/architecture/cli-first-tool-design/SKILL.md`
-- `vendor/agent-forge/skills/architecture/artifact-driven-integration/SKILL.md`
-- `vendor/agent-forge/skills/testing/test-strategy/SKILL.md`
+- `vendor/manage-agents/skills/python/uv-project-setup/SKILL.md`
+- `vendor/manage-agents/skills/python/packaging-standards/SKILL.md`
+- `vendor/manage-agents/skills/architecture/cli-first-tool-design/SKILL.md`
+- `vendor/manage-agents/skills/architecture/artifact-driven-integration/SKILL.md`
+- `vendor/manage-agents/skills/testing/test-strategy/SKILL.md`
 
 ## Project Constraints
 
@@ -195,7 +195,7 @@ Keep these in the consuming repo:
 - current milestone scope
 - local architecture decisions
 
-Keep these in `agent-forge`:
+Keep these in `manage-agents`:
 
 - reusable engineering policy
 - packaging standards
@@ -218,9 +218,9 @@ Choose the mount strategy by operational need:
 
 - Use Tuff for individual skills that should be emitted into an agent harness,
   versioned, checked for drift, and updated from upstream.
-- Mount `agent-forge` at `vendor/agent-forge/` when the project needs the full
+- Mount `manage-agents` at `vendor/manage-agents/` when the project needs the full
   library, then reference only the relevant entries from
-  `docs/capabilities_index.md` in the consuming repository's `AGENTS.md`.
+  `docs/capabilities-index.md` in the consuming repository's `AGENTS.md`.
 
 Both approaches keep project-specific decisions local while preserving a clear
 update path for shared capability.

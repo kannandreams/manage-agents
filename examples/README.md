@@ -9,10 +9,10 @@ templates, and tools are combined in practice.
   review, release, and an incident.
 - [python-bootstrap.md](python-bootstrap.md): a new Python CLI from scaffold to
   first passing test.
-- [milestone_example.md](milestone_example.md): a milestone turned into an
+- [milestone.md](milestone.md): a milestone turned into an
   execution plan.
-- [release_example.md](release_example.md): a routine release.
-- [backlog_input.md](backlog_input.md): input file for
+- [release.md](release.md): a routine release.
+- [backlog-input.md](backlog-input.md): input file for
   `tools/github/backlog_to_project.sh`.
 
 Examples should include a scenario, the selected assets, the resulting output,
