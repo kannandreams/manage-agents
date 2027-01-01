@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Scaffold a new Python project following agent-forge packaging standards.
+# Scaffold a new Python project following manage-agents packaging standards.
 # Follows uv-project-setup and packaging-standards skills.
 #
 # Usage: ./scaffold.sh <project-name> [options]
@@ -15,7 +15,7 @@ usage() {
   cat <<EOF
 Usage: $(basename "$0") <project-name> [OPTIONS]
 
-Scaffold a new Python project following agent-forge standards.
+Scaffold a new Python project following manage-agents standards.
 
 Options:
   --python <version>    Python version (default: 3.12)

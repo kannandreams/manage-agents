@@ -1,6 +1,6 @@
 # Python Bootstrap Example
 
-Step-by-step walkthrough of setting up a new Python project using agent-forge
+Step-by-step walkthrough of setting up a new Python project using manage-agents
 skills and the scaffold tool.
 
 ## Scenario
@@ -11,10 +11,10 @@ packaging standards.
 
 ## Step 1: Scaffold with the tool
 
-Run the scaffold tool from agent-forge:
+Run the scaffold tool from manage-agents:
 
 ```bash
-./vendor/agent-forge/tools/project/scaffold.sh shipctl --layout src --python 3.12
+./vendor/manage-agents/tools/project/scaffold.sh shipctl --layout src --python 3.12
 ```
 
 This creates:
@@ -90,7 +90,7 @@ If `shipctl` integrates with an existing CI system or artifact repository:
 
 A fully bootstrapped Python project:
 
-- Consistent layout following agent-forge packaging standards
+- Consistent layout following manage-agents packaging standards
 - Test strategy that prioritizes the highest-risk behavior
 - Reproducible dependency management with `uv`
 - Ready for the full cycle: plan → build → review → ship

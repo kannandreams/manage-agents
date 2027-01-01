@@ -1,8 +1,8 @@
-# agent-forge
+# manage-agents
 
-`agent-forge` keeps reusable skills and other agent capabilities in one
-repository. Projects can reference the files directly or install selected
-skills with [Tuff](https://tuffcli.dev/).
+`manage-agents` keeps reusable skills and other agent capabilities in one
+repository. Projects reference the files directly or copy the skills they
+need.
 
 The repository contains shared guidance and execution helpers. Project-specific
 decisions, paths, and state stay in the project that uses them.
@@ -27,7 +27,6 @@ check that it loads at the right time and changes what the agent does.
 
 - [architecture-decision-record](skills/architecture/architecture-decision-record/SKILL.md):
   record one costly-to-reverse decision with its options and consequences.
-
 - [artifact-driven-integration](skills/architecture/artifact-driven-integration/SKILL.md):
   integrate through stable artifacts instead of internal runtime behavior.
 - [cli-first-tool-design](skills/architecture/cli-first-tool-design/SKILL.md):
@@ -65,6 +64,17 @@ check that it loads at the right time and changes what the agent does.
 - [pull-request-lifecycle](skills/github/pull-request-lifecycle/SKILL.md): take
   a working-tree change through pull request and merge.
 
+### Goals
+
+- [project-goals](skills/goals/project-goals/SKILL.md): define how a project
+  and its subsystems measure success. The entry point for the `goals-` skills.
+- [goals-claims-check](skills/goals/goals-claims-check/SKILL.md): check that
+  public copy and demos match what the product does today.
+- [goals-done-when](skills/goals/goals-done-when/SKILL.md): give every step of
+  a plan a checkable finish line, ordered without dates.
+- [goals-first-run-walkthrough](skills/goals/goals-first-run-walkthrough/SKILL.md):
+  script and measure what a new user meets on a clean machine.
+
 ### Incident Management
 
 - [incident-response](skills/incident/incident-response/SKILL.md): handle a
@@ -76,7 +86,12 @@ check that it loads at the right time and changes what the agent does.
 
 - [skill-authoring](skills/meta/skill-authoring/SKILL.md): write or revise a
   skill so it loads at the right time and changes what the agent does. Start
-  from the [skill template](templates/skill_template.md).
+  from the [skill template](templates/skill.md).
+
+### Principles
+
+- [design-principles](skills/principles/design-principles/SKILL.md): apply
+  durable design principles to a decision and name the one that decides it.
 
 ### Python
 
@@ -90,10 +105,42 @@ check that it loads at the right time and changes what the agent does.
 - [release-management](skills/release/release-management/SKILL.md): plan and
   coordinate a software release.
 
+### Research
+
+- [empirical-research](skills/research/empirical-research/SKILL.md): check a
+  new ask against principles and goals, then test it by experiment. The entry
+  point for the `research-` skills.
+- [research-benchmark-comparison](skills/research/research-benchmark-comparison/SKILL.md):
+  compare two implementations with numbers that can be reproduced.
+- [research-design-rfc](skills/research/research-design-rfc/SKILL.md): write a
+  design proposal built one checked step at a time.
+- [research-feasibility-trial](skills/research/research-feasibility-trial/SKILL.md):
+  test the riskiest assumption with throwaway code first.
+- [research-generality-test](skills/research/research-generality-test/SKILL.md):
+  prove a core is general with two different use cases and a strain log.
+- [research-reference-model](skills/research/research-reference-model/SKILL.md):
+  check a fast implementation against a slow, obviously correct one.
+- [research-stand-in-testing](skills/research/research-stand-in-testing/SKILL.md):
+  test against a fake of an outside service, then confirm once for real.
+
 ### Security
 
 - [appsec-review](skills/security/appsec-review/SKILL.md): review code,
   configuration, and infrastructure for security risks.
+
+### Ship
+
+- [ship-checks](skills/ship/ship-checks/SKILL.md): choose and run the checks
+  something must pass before it goes out. The entry point for the `ship-`
+  skills.
+- [ship-agent-containment](skills/ship/ship-agent-containment/SKILL.md): try
+  every path around the limits placed on an AI agent or untrusted caller.
+- [ship-dependency-pinning](skills/ship/ship-dependency-pinning/SKILL.md): pin
+  exact versions and move each pin on purpose.
+- [ship-public-repo-readiness](skills/ship/ship-public-repo-readiness/SKILL.md):
+  check a private repository before it is made public.
+- [ship-release-publishing](skills/ship/ship-release-publishing/SKILL.md):
+  publish the files that were reviewed, with a person taking the publish step.
 
 ### Testing
 
@@ -107,10 +154,12 @@ check that it loads at the right time and changes what the agent does.
 
 ### Writing
 
+- [explanation-voice](skills/writing/explanation-voice/SKILL.md): teach an
+  idea to a reader meeting it for the first time, from a concrete situation.
 - [reference-voice](skills/writing/reference-voice/SKILL.md): write concise
   documentation, release notes, and UI copy.
 
-The [capabilities index](docs/capabilities_index.md) groups skills with the
+The [capabilities index](docs/capabilities-index.md) groups skills with the
 workflows, templates, and tools that support them.
 
 ## Claude Code Mods
@@ -128,59 +177,43 @@ Install a mod at the prompt of a Claude Code session, replacing `task-pane`
 with the mod's name:
 
 ```text
-/plugin install task-pane --marketplace kannandreams/agent-forge
+/plugin install task-pane --marketplace kannandreams/manage-agents
 ```
 
 Or from a shell:
 
 ```bash
-claude plugin install task-pane --marketplace kannandreams/agent-forge
+claude plugin install task-pane --marketplace kannandreams/manage-agents
 ```
 
 Add `--scope project` to install a mod for one project only. Each mod's README
 covers its setup and how to turn it off.
 
-## Other Capabilities
+## Repository Layout
+
+```text
+skills/<domain>/<name>/   one skill: SKILL.md and its cases.md
+workflows/                sequences that combine skills
+templates/                document shapes for standard outputs
+examples/                 worked examples of the above in use
+tools/<domain>/           scripts that execute actions and checks
+hooks/                    Git hooks for this repository
+mods/<name>/              Claude Code mods, one plugin per folder
+docs/                     architecture, consumption models, and the index
+```
 
 - [Workflows](workflows/) compose skills into repeatable sequences.
 - [Templates](templates/) standardize common outputs.
-- [Examples](examples/) show the capabilities in use.
-- [Hooks](hooks/) provide repository automation samples.
-- [Tools](tools/) execute focused actions and quality checks.
+- [Examples](examples/README.md) show the capabilities in use.
+- [Hooks](docs/hooks.md) run the repository checks before a commit or push.
+- [Tools](tools/README.md) execute focused actions and quality checks.
 - [Documentation](docs/) covers the architecture and consumption models.
 
-## Install A Skill With Tuff
-
-Install the `tuff` command, then initialize Tuff once in the consuming
-repository:
-
-```bash
-tuff init
-```
-
-Install a skill by its name:
-
-```bash
-tuff add skill https://github.com/kannandreams/agent-forge change-review \
-  --agent open-agents
-```
-
-Replace `change-review` with any name from the skill index. The `open-agents`
-adapter writes to `.agents/skills/`. Tuff also provides harness-specific
-adapters.
-
-Commit the emitted capability files and `tuff.lock`. Tuff uses the lockfile to
-track the source revision, local drift, and upstream updates.
-
-Review and apply an update with:
-
-```bash
-tuff outdated
-tuff diff change-review --upstream
-tuff update change-review --check
-tuff update change-review
-tuff check
-```
+Markdown files and folders use `kebab-case` names. Shell scripts use
+`snake_case`. A file does not repeat its folder's name: the release workflow
+is `workflows/release.md`. A skill that belongs to a group carries the group's
+prefix, `goals-`, `research-`, or `ship-`, so the group sorts together where
+skills are listed by name.
 
 ## Reference The Library Directly
 
@@ -188,7 +221,10 @@ Clone, mount, or vendor the repository when a project needs workflows,
 templates, examples, hooks, tools, or several skills as reference material.
 Point the project's `AGENTS.md` at the specific files it should use.
 
-See [Consuming Agent Forge](docs/consuming_agent_forge.md) for sibling checkout,
+To use one skill, copy its folder, with `SKILL.md` and `cases.md` together,
+into the project's skills directory.
+
+See [Consuming manage-agents](docs/consuming.md) for sibling checkout,
 submodule, subtree, and vendored layouts.
 
 ## Repository Model

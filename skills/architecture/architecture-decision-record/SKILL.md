@@ -30,7 +30,7 @@ Do not use it to design a whole service. That is
 
 ## Outputs
 
-- one ADR file from [`templates/adr_template.md`](../../../templates/adr_template.md),
+- one ADR file from [`templates/adr.md`](../../../templates/adr.md),
   numbered after the last one in the folder
 - a `Superseded by` link added to any ADR this one replaces
 

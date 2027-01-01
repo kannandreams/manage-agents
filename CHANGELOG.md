@@ -4,6 +4,18 @@
 
 ### Added
 
+- `explanation-voice` skill for prose that teaches an idea to a first-time
+  reader: a concrete situation first, connected sentences, terms explained at
+  first use, and the reader's likely question answered where it arises.
+- Four skill groups, each with an entry skill that routes to focused skills
+  sharing a name prefix. `design-principles` holds durable decision rules.
+  `project-goals` leads `goals-done-when`, `goals-first-run-walkthrough`, and
+  `goals-claims-check`. `empirical-research` leads `research-design-rfc`,
+  `research-feasibility-trial`, `research-benchmark-comparison`,
+  `research-stand-in-testing`, `research-reference-model`, and
+  `research-generality-test`. `ship-checks` leads `ship-agent-containment`,
+  `ship-public-repo-readiness`, `ship-release-publishing`, and
+  `ship-dependency-pinning`.
 - ctx-filter 0.2.0: a `/ctx-filter` savings pane comparing each filtered run's
   full output with what Claude read, in lines and estimated tokens, with the
   first lines of each and a session total in the status line. Includes a demo
@@ -41,15 +53,27 @@
 - `pull-request-lifecycle` skill for taking a change from working tree to
   merged pull request, covering explicit file staging, author attribution, and
   waiting on the checks a pull request itself introduces.
-- Tuff installation and update guidance for consuming individual skills while
-  preserving Git-based access to the complete capability library.
 
 ### Changed
 
+- `reference-voice` (1.2.0) now hands concept pages, guides, and design
+  explanations to `explanation-voice`. Its rules are unchanged.
+- **Breaking:** the repository is now `manage-agents` (was `agent-forge`), and
+  so is the mod marketplace name. GitHub redirects the old URL. Skill paths are
+  unchanged.
+- **Breaking:** Markdown files use `kebab-case` and no longer repeat their
+  folder's name. Workflows: `backlog-creation`, `code-review`,
+  `incident-response`, `milestone-execution`, `release`. Templates: `adr`,
+  `architecture`, `milestone`, `skill`. Examples: `backlog-input`, `milestone`,
+  `release`. Docs: `capabilities-index`, `consuming`. Older entries below keep
+  the names the files had at the time.
+- `tools/README.md` indexes the tool folders and holds the acceptance bar for
+  new scripts. The capabilities index now lists every workflow, template, and
+  tool.
 - **Breaking:** `code-review` is now `change-review` and `security-review` is
   now `appsec-review`. Claude Code ships built-in commands with the old names,
   and an installed skill and a built-in with one name shadow each other.
-  Consumers installed through Tuff remove the old name and add the new one.
+  Consumers holding a copy remove the old name and add the new one.
 - Every skill `description` now states what the skill does and when to use it.
   Agents choose a skill from `name` and `description` alone, so phrasings kept
   only in `triggers` did not load it. Minor versions bumped.
@@ -72,13 +96,17 @@
 - `uv-project-setup` now rules out bare `pip` for every Python step, locally and
   in CI, and points at `uv run --with` for one-off scripts.
 - The README now states the repository's capability-library purpose directly,
-  links every skill, and documents Tuff and direct-reference consumption paths.
+  links every skill, and documents the direct-reference consumption paths.
 
 ### Removed
 
+- The `agents/` and `tools/automation/` folders, which held only a README.
+  The handoff format lives in the `agent-handoff` skill.
 - The repository-specific Node/npm `agent-forge` CLI, its package metadata,
-  fixtures, documentation, and Node-only quality check. Tuff now provides the
-  supported skill installation and update lifecycle.
+  fixtures, documentation, and Node-only quality check. Projects mount the
+  library or copy a skill folder.
+- Tuff installation and update guidance in `README.md` and
+  `docs/consuming.md`.
 
 ### Fixed
 

@@ -8,7 +8,7 @@ A project needs to publish a routine release after a small batch of changes.
 
 - `skills/release/release-management/SKILL.md`
 - `skills/testing/test-strategy/SKILL.md`
-- `workflows/release_workflow.md`
+- `workflows/release.md`
 
 ## Result
 

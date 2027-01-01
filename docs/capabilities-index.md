@@ -1,6 +1,6 @@
 # Capabilities Index
 
-`agent-forge` is organized as a reusable capability library. This index groups the shared assets by topic so downstream projects can reference only what they need.
+`manage-agents` is organized as a reusable capability library. This index groups the shared assets by topic so downstream projects can reference only what they need.
 
 ## Selection Rules
 
@@ -11,20 +11,50 @@
 - Prefer the narrowest matching asset. Do not load a full workflow for a single
   review, checklist, or one-file decision.
 
+## Principles
+
+- `skills/principles/design-principles/SKILL.md`
+
+## Goals
+
+- `skills/goals/project-goals/SKILL.md`
+- `skills/goals/goals-done-when/SKILL.md`
+- `skills/goals/goals-first-run-walkthrough/SKILL.md`
+- `skills/goals/goals-claims-check/SKILL.md`
+
+## Research
+
+- `skills/research/empirical-research/SKILL.md`
+- `skills/research/research-design-rfc/SKILL.md`
+- `skills/research/research-feasibility-trial/SKILL.md`
+- `skills/research/research-benchmark-comparison/SKILL.md`
+- `skills/research/research-stand-in-testing/SKILL.md`
+- `skills/research/research-reference-model/SKILL.md`
+- `skills/research/research-generality-test/SKILL.md`
+
+## Ship
+
+- `skills/ship/ship-checks/SKILL.md`
+- `skills/ship/ship-agent-containment/SKILL.md`
+- `skills/ship/ship-public-repo-readiness/SKILL.md`
+- `skills/ship/ship-release-publishing/SKILL.md`
+- `skills/ship/ship-dependency-pinning/SKILL.md`
+
 ## Planning
 
 - `skills/github/backlog-creation/SKILL.md`
 - `skills/github/project-milestone/SKILL.md`
 - `skills/github/issue-breakdown/SKILL.md`
-- `workflows/backlog_creation_workflow.md`
-- `workflows/milestone_execution.md`
+- `workflows/backlog-creation.md`
+- `workflows/milestone-execution.md`
+- `templates/milestone.md`
 
 ## Quality
 
 - `skills/github/change-review/SKILL.md`
 - `skills/security/appsec-review/SKILL.md`
 - `skills/testing/test-strategy/SKILL.md`
-- `workflows/code_review_workflow.md`
+- `workflows/code-review.md`
 
 ## Delivery
 
@@ -32,7 +62,8 @@
 - `skills/github/commit-conventions/SKILL.md`
 - `skills/release/release-management/SKILL.md`
 - `skills/ci-cd/ci-cd-pipeline/SKILL.md`
-- `workflows/release_workflow.md`
+- `workflows/release.md`
+- `tools/release/changelog.sh`
 
 ## Tooling
 
@@ -44,7 +75,7 @@
 - `skills/incident/incident-response/SKILL.md`
 - `skills/incident/postmortem/SKILL.md`
 - `skills/debugging/debugging/SKILL.md`
-- `workflows/incident_response_workflow.md`
+- `workflows/incident-response.md`
 
 ## Cloudflare
 
@@ -59,25 +90,29 @@
 ## Architecture
 
 - `skills/architecture/architecture-decision-record/SKILL.md`
-- `templates/adr_template.md`
+- `templates/adr.md`
 - `skills/architecture/service-design/SKILL.md`
 - `skills/architecture/cli-first-tool-design/SKILL.md`
 - `skills/architecture/artifact-driven-integration/SKILL.md`
-- `templates/architecture_template.md`
+- `templates/architecture.md`
+- `workflows/architecture-design.md`
 
 ## Writing
 
 - `skills/writing/reference-voice/SKILL.md`
+- `skills/writing/explanation-voice/SKILL.md`
 
 ## Authoring
 
 - `skills/meta/skill-authoring/SKILL.md`
-- `templates/skill_template.md`
+- `templates/skill.md`
 
 ## Python
 
 - `skills/python/uv-project-setup/SKILL.md`
 - `skills/python/packaging-standards/SKILL.md`
+- `workflows/python-bootstrap.md`
+- `tools/project/scaffold.sh`
 
 ## GitHub Tooling
 
@@ -91,8 +126,8 @@ at hand and keep project-specific state in the consuming repo.
 Example:
 
 ```md
-For lightweight planning, use `skills/github/backlog-creation/SKILL.md` and `workflows/backlog_creation_workflow.md`.
-For release tasks, use `skills/release/release-management/SKILL.md` and `workflows/release_workflow.md`.
+For lightweight planning, use `skills/github/backlog-creation/SKILL.md` and `workflows/backlog-creation.md`.
+For release tasks, use `skills/release/release-management/SKILL.md` and `workflows/release.md`.
 ```
 
 ## Claude Code Mods

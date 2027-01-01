@@ -4,7 +4,7 @@ set -euo pipefail
 repo_root="$(git rev-parse --show-toplevel)"
 cd "$repo_root"
 
-index_file="docs/capabilities_index.md"
+index_file="docs/capabilities-index.md"
 status=0
 
 if [[ ! -f "$index_file" ]]; then

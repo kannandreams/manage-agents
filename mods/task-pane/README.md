@@ -18,13 +18,13 @@ Nothing is project-specific: it reads only the agent's own tool calls.
 At the prompt of a Claude Code session:
 
 ```text
-/plugin install task-pane --marketplace kannandreams/agent-forge
+/plugin install task-pane --marketplace kannandreams/manage-agents
 ```
 
 From a shell:
 
 ```bash
-claude plugin install task-pane --marketplace kannandreams/agent-forge
+claude plugin install task-pane --marketplace kannandreams/manage-agents
 ```
 
 Open the pane with `/task-pane`.

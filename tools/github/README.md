@@ -13,7 +13,7 @@ thin: parse input, call the GitHub CLI or API, and report what changed.
 ./tools/github/backlog_to_project.sh \
   --owner my-org \
   --project 1 \
-  --input examples/backlog_input.md
+  --input examples/backlog-input.md
 ```
 
 The script uses `gh project item-create`, so GitHub CLI authentication must include the `project` scope.

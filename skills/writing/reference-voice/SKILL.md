@@ -1,6 +1,6 @@
 ---
 name: reference-voice
-version: 1.1.0
+version: 1.2.0
 description: Write or edit documentation, READMEs, release notes, skill files, and UI strings in reference voice, which states the fact and stops and uses no em dashes. Use when writing or reviewing any prose a reader will treat as reference.
 triggers:
   - "write documentation"
@@ -25,6 +25,10 @@ argues, frames and performs. Reference voice is the default for engineering
 writing. Essay voice is what prose drifts into when it is generated rather than
 written, which is why a reader often calls it machine-written without being able
 to say which sentence gave it away.
+
+Do not use this skill for prose that teaches an idea to a reader meeting it
+for the first time, such as a concept page, a getting-started guide or a design
+explanation. That is `explanation-voice`.
 
 Do not use this skill for code, tests or configuration.
 
